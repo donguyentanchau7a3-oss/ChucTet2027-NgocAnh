@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuân Đinh Mùi 2027 - Gửi Ngọc Ánh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #060913;
+            --bg-mid: #140b14;
+            --gold-bright: #ffe699;
+            --gold-main: #d4af37;
+            --gold-dark: #8a6d1c;
+            --crimson: #8b1e24;
+            --crimson-glow: rgba(139, 30, 36, 0.55);
+            --ink: #1a120b;
+            --parchment: #f4ebd9;
+            --parchment-edge: #d8c39e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--gold-bright);
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        /* Background Aurora Canvas & Particles */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .aurora-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 25%, rgba(139, 30, 36, 0.35), transparent 70%),
+                radial-gradient(ellipse 70% 45% at 80% 70%, rgba(212, 175, 55, 0.18), transparent 65%),
+                radial-gradient(ellipse 90% 60% at 50% 100%, rgba(80, 15, 25, 0.45), transparent 70%),
+                linear-gradient(180deg, #05070f 0%, #0d0a16 50%, #1a0c12 100%);
+            animation: auroraShift 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraShift {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            100% { filter: hue-rotate(-10deg) brightness(1.15); }
+        }
+
+        /* ================= INTRO SCREEN ================= */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(20, 10, 18, 0.45) 0%, rgba(5, 7, 15, 0.92) 85%);
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.5s;
+        }
+
+        #intro-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-hint {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+            letter-spacing: 0.28em;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            margin-top: 32px;
+            text-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+            animation: pulseText 2.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.55; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        .lantern-trigger {
+            position: relative;
+            width: 150px;
+            height: 210px;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s;
+            animation: floatLantern 4s ease-in-out infinite;
+        }
+
+        .lantern-trigger:hover {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 28px rgba(255, 190, 80, 0.8));
+        }
+
+        .lantern-trigger.launching {
+            animation: none;
+            transition: transform 1.8s cubic-bezier(0.45, 0, 0.85, 0.2), opacity 1.6s ease-in;
+            transform: translateY(-110vh) scale(0.35);
+            opacity: 0;
+        }
+
+        @keyframes floatLantern {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-16px) rotate(1.5deg); }
+        }
+
+        /* ================= MAIN EXPERIENCE ================= */
+        #main-experience {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            opacity: 0;
+            transition: opacity 1.6s ease 0.4s;
+            scroll-behavior: smooth;
+        }
+
+        #main-experience.visible {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 60px 20px 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 64px;
+        }
+
+        /* Hero Header */
+        .hero-header {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            letter-spacing: 0.4em;
+            color: var(--gold-main);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff5cc 0%, #e6be58 45%, #b58924 75%, #ffe699 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .hero-recipient {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-style: italic;
+            color: #f8e8c8;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-recipient span {
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-style: normal;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ================= IMPERIAL SCROLL (CUỘN THƯ SẮC PHONG) ================= */
+        .scroll-wrapper {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scroll-rod {
+            width: 104%;
+            height: 22px;
+            border-radius: 11px;
+            background: linear-gradient(180deg, #5e3b1e 0%, #a67c37 30%, #f0cf7b 50%, #7d5620 80%, #3b2310 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+            position: relative;
+            z-index: 3;
+            cursor: pointer;
+        }
+
+        .scroll-rod::before, .scroll-rod::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            width: 18px;
+            height: 30px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #8a6d1c, #ffe699, #8a6d1c);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        }
+        .scroll-rod::before { left: -6px; }
+        .scroll-rod::after { right: -6px; }
+
+        .scroll-body {
+            width: 96%;
+            max-height: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.12), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(139, 30, 36, 0.08), transparent 45%),
+                linear-gradient(90deg, var(--parchment-edge) 0%, var(--parchment) 10%, var(--parchment) 90%, var(--parchment-edge) 100%);
+            color: var(--ink);
+            box-shadow: inset 0 0 30px rgba(100, 65, 20, 0.35), 0 18px 40px rgba(0, 0, 0, 0.65);
+            transition: max-height 1.2s cubic-bezier(0.25, 1, 0.5, 1), padding 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .scroll-body.open {
+            max-height: 680px;
+            padding: 36px 40px;
+        }
+
+        .scroll-inner-border {
+            border: 2px solid var(--gold-dark);
+            outline: 1px solid rgba(139, 30, 36, 0.45);
+            outline-offset: -8px;
+            padding: 28px 24px 72px; /* Tăng khoảng trống dưới để con dấu không đè chữ */
+            text-align: center;
+            position: relative;
+        }
+
+        .scroll-stamp {
+            position: absolute;
+            bottom: 14px;
+            right: 20px;
+            width: 82px;
+            height: 64px;
+            border: 2.5px solid var(--crimson);
+            color: var(--crimson);
+            font-family: 'Cinzel', serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.25;
+            transform: rotate(-10deg);
+            opacity: 0.88;
+            letter-spacing: 0.05em;
+            background: rgba(244, 235, 217, 0.6);
+        }
+
+        .scroll-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--crimson);
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+        }
+
+        .scroll-text {
+            font-size: 1.22rem;
+            line-height: 1.85;
+            font-weight: 600;
+            color: #2b1d12;
+        }
+
+        .brotherhood-note {
+            margin-top: 12px;
+            display: inline-block;
+            color: var(--crimson);
+            font-size: 1.3rem;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .btn-gold {
+            margin-top: 22px;
+            padding: 12px 28px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.18em;
+            color: #140b14;
+            background: linear-gradient(135deg, #ffe699, #d4af37);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 28px rgba(255, 215, 100, 0.55);
+        }
+
+        /* ================= CONSTELLATION SECTION ================= */
+        .constellation-section {
+            width: 100%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.3rem, 3vw, 1.85rem);
+            letter-spacing: 0.22em;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            font-size: 1.15rem;
+            color: #e0cfb1;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .constellation-box {
+            position: relative;
+            width: 100%;
+            height: 390px;
+            border-radius: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            background: radial-gradient(ellipse at center, rgba(20, 18, 38, 0.72), rgba(6, 9, 19, 0.88));
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7), 0 15px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        #constellation-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .star-core {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #ffe699 45%, rgba(212, 175, 55, 0) 75%);
+            box-shadow: 0 0 16px rgba(255, 230, 153, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .star-node:hover .star-core,
+        .star-node.lit .star-core {
+            transform: scale(1.45);
+            box-shadow: 0 0 28px rgba(255, 215, 0, 1), 0 0 50px rgba(255, 160, 40, 0.7);
+        }
+
+        .star-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            color: rgba(255, 235, 185, 0.82);
+            text-shadow: 0 2px 6px #000;
+            white-space: nowrap;
+        }
+
+        .star-node.lit .star-label {
+            color: #fff;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+        }
+
+        .wish-display {
+            margin-top: 20px;
+            min-height: 58px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            background: rgba(15, 10, 20, 0.65);
+            font-size: 1.18rem;
+            color: #fff2cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        /* ================= SOUVENIR TICKET ================= */
+        #ticket-section {
+            width: 100%;
+            max-width: 680px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            pointer-events: none;
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+            text-align: center;
+        }
+
+        #ticket-section.unlocked {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .souvenir-ticket {
+            display: flex;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--gold-main);
+            background: linear-gradient(135deg, #1b0e14 0%, #2c141d 55%, #120b14 100%);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(212, 175, 55, 0.28);
+            text-align: left;
+            position: relative;
+        }
+
+        .ticket-main {
+            flex: 1;
+            padding: 26px 30px;
+            border-right: 2px dashed rgba(212, 175, 55, 0.45);
+        }
+
+        .ticket-stub {
+            width: 140px;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.08);
+            text-align: center;
+        }
+
+        .ticket-kicker {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.26em;
+            color: var(--gold-main);
+            margin-bottom: 6px;
+        }
+
+        .ticket-name {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 1.9rem;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+        }
+
+        .ticket-wish {
+            font-size: 1.05rem;
+            color: #e8d8bc;
+            line-height: 1.5;
+        }
+
+        .ticket-year {
+            font-family: 'Cinzel', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+
+        .ticket-serial {
+            font-family: monospace;
+            font-size: 0.72rem;
+            color: rgba(255, 230, 153, 0.6);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .souvenir-ticket { flex-direction: column; }
+            .ticket-main { border-right: none; border-bottom: 2px dashed rgba(212, 175, 55, 0.45); }
+            .ticket-stub { width: 100%; }
+            .scroll-body.open { padding: 22px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-layer"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- MÀN HÌNH INTRO THẢ ĐÈN TRỜI -->
+    <div id="intro-screen">
+        <div class="lantern-trigger" id="lantern-trigger" title="Chạm để thả đèn trời">
+            <svg viewBox="0 0 120 170" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="lanternGlow" cx="50%" cy="62%" r="55%">
+                        <stop offset="0%" stop-color="#fff9db"/>
+                        <stop offset="45%" stop-color="#ffb833"/>
+                        <stop offset="85%" stop-color="#c9382b"/>
+                        <stop offset="100%" stop-color="#6e1414"/>
+                    </radialGradient>
+                </defs>
+                <!-- Hào quang -->
+                <circle cx="60" cy="75" r="55" fill="#ffaa22" opacity="0.18"/>
+                <!-- Thân đèn -->
+                <path d="M28,35 Q60,12 92,35 L82,118 Q60,128 38,118 Z" fill="url(#lanternGlow)" stroke="#ffe699" stroke-width="1.5"/>
+                <!-- Nan đèn -->
+                <path d="M44,24 Q35,75 46,120 M60,20 L60,124 M76,24 Q85,75 74,120" fill="none" stroke="rgba(110,20,20,0.45)" stroke-width="1.2"/>
+                <!-- Đáy đèn & ngọn lửa -->
+                <ellipse cx="60" cy="118" rx="22" ry="6" fill="#4a1010" stroke="#d4af37" stroke-width="1"/>
+                <circle cx="60" cy="114" r="7" fill="#ffffff"/>
+                <!-- Tua rua -->
+                <line x1="60" y1="124" x2="60" y2="152" stroke="#d4af37" stroke-width="2"/>
+                <path d="M55,152 L65,152 L68,166 L52,166 Z" fill="#b32424"/>
+            </svg>
+        </div>
+        <div class="intro-hint">Chạm vào đèn trời để khai mở 2027</div>
+    </div>
+
+    <!-- TRẢI NGHIỆM CHÍNH -->
+    <main id="main-experience">
+        <div class="container">
+
+            <!-- Tiêu đề điện ảnh -->
+            <header class="hero-header">
+                <div class="hero-subtitle">Xuân Đinh Mùi • Cung Chúc Tân Xuân</div>
+                <h1 class="hero-title">Chúc Mừng Năm Mới 2027</h1>
+                <div class="hero-recipient">Gửi <span>Ngọc Ánh</span></div>
+            </header>
+
+            <!-- Cuộn Thư Sắc Phong Hoàng Gia -->
+            <section class="scroll-wrapper">
+                <div class="scroll-rod" id="scroll-top-rod" title="Nhấn để mở/cuộn sắc phong"></div>
+                <div class="scroll-body open" id="scroll-body">
+                    <div class="scroll-inner-border">
+                        <div class="scroll-heading">2027</div>
+                        <p class="scroll-text">
+                            Xuân sang vạn vật khởi sắc, sao trời tụ hội phúc lành.<br>
+                            Chúc <strong>Nguyễn Ngọc Ánh</strong> năm mới Đinh Mùi 2027:<br>
+                            Tâm an trí sáng, khí chất ngời ngời, vạn sự hanh thông.<br>
+                            Mong rằng mọi nỗ lực của tuổi 18 sẽ nở hoa rực rỡ vào mùa thi thpt 2027 này!<br>
+                            <span class="brotherhood-note"></span>
+                        </p>
+                        <div class="scroll-stamp">ACHAU<br>XUÂN ĐINH MÙI<br>2027</div>
+                    </div>
+                </div>
+                <div class="scroll-rod" id="scroll-bottom-rod" title="Nhấn để mở/cuộn sắc phong"></div>
+                <button class="btn-gold" id="toggle-scroll-btn">CUỘN / MỞ SẮC PHONG</button>
+            </section>
+
+            <!-- Chòm Sao May Mắn 2027 -->
+            <section class="constellation-section">
+                <h2 class="section-title">✦ Chòm Sao May Mắn 2027 ✦</h2>
+                <p class="section-desc">Chạm qua cả 5 ngôi sao để nối liền tinh tú & mở khóa tấm vé lưu niệm</p>
+
+                <div class="constellation-box" id="constellation-box">
+                    <canvas id="constellation-canvas"></canvas>
+
+                    <div class="star-node" style="left: 16%; top: 62%;" data-index="0"
+                         data-wish="Sự Nghiệp: Vững tay chèo lái, thăng tiến vượt bậc, mọi dự án đều đại thắng!">
+                        <div class="star-core"></div>
+                        <div class="star-label">Sự Nghiệp</div>
+                    </div>
+
+                    <div class="star-node" style="left: 33%; top: 28%;" data-index="1"
+                         data-wish="Tài Lộc: Tiền vào như nước, đầu tư sinh lời, sung túc đủ đầy cả 4 mùa!">
+                        <div class="star-core"></div>
+                        <div class="star-label">Tài Lộc</div>
+                    </div>
+
+                    <div class="star-node" style="left: 52%; top: 56%;" data-index="2"
+                         data-wish="Bình An: Sức khỏe dẻo dai, tinh thần lạc quan, gia đạo ấm êm hạnh phúc!">
+                        <div class="star-core"></div>
+                        <div class="star-label">Bình An</div>
+                    </div>
+
+                    <div class="star-node" style="left: 71%; top: 26%;" data-index="3"
+                         data-wish="Đột Phá: Dám nghĩ dám làm, khai phá giới hạn mới, tỏa sáng theo cách riêng!">
+                        <div class="star-core"></div>
+                        <div class="star-label">Đột Phá</div>
+                    </div>
+
+                    <div class="star-node" style="left: 86%; top: 64%;" data-index="4"
+                         data-wish="Nhân Duyên: Gặp gỡ quý nhân, bằng hữu đồng lòng, tình cảm viên mãn bền lâu!">
+                        <div class="star-core"></div>
+                        <div class="star-label">Nhân Duyên</div>
+                    </div>
+                </div>
+
+                <div class="wish-display" id="wish-display">
+                    Hãy chạm vào một ngôi sao bất kỳ...
+                </div>
+            </section>
+
+            <!-- Tấm Vé Lưu Niệm (Mở khóa khi thắp đủ 5 sao) -->
+            <section id="ticket-section">
+                <div class="souvenir-ticket">
+                    <div class="ticket-main">
+                        <div class="ticket-kicker">THẺ HÀNH TRÌNH ĐẶC QUYỀN</div>
+                        <div class="ticket-name">Nguyễn Ngọc Ánh</div>
+                        <div class="ticket-wish">
+                            Đã thắp sáng trọn vẹn 5 tinh tú may mắn. Chúc bạn một năm 2027 rực rỡ, bản lĩnh và tràn đầy phép màu!
+                        </div>
+                    </div>
+                    <div class="ticket-stub">
+                        <div class="ticket-kicker">ACHAU</div>
+                        <div class="ticket-year">2027</div>
+                        <div class="ticket-serial">NO. DM-02027</div>
+                    </div>
+                </div>
+                <button class="btn-gold" id="firework-btn">BẮN PHÁO HOA MỪNG XUÂN</button>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        /* ================= BACKGROUND PARTICLES & FIREWORKS ================= */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const ctx = bgCanvas.getContext('2d');
+        let W = bgCanvas.width = window.innerWidth;
+        let H = bgCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            W = bgCanvas.width = window.innerWidth;
+            H = bgCanvas.height = window.innerHeight;
+            resizeConstellationCanvas();
+        });
+
+        const mouse = { x: W / 2, y: H / 2, active: false };
+        window.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            mouse.active = true;
+        });
+
+        // Bụi vàng
+        const dust = Array.from({ length: 110 }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 2 + 0.6,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -Math.random() * 0.4 - 0.1,
+            a: Math.random() * 0.7 + 0.25
+        }));
+
+        // Pháo hoa
+        const sparks = [];
+        function launchFirework(x = Math.random() * W * 0.8 + W * 0.1, y = Math.random() * H * 0.45 + 60, count = 65) {
+            const palette = ['#ffe699', '#ffd700', '#ff9f43', '#ff6b6b', '#fff5cc'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+                const speed = Math.random() * 4.5 + 1.5;
+                sparks.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.014 + 0.008,
+                    color,
+                    size: Math.random() * 2.2 + 1
+                });
+            }
+        }
+
+        function renderBg() {
+            ctx.clearRect(0, 0, W, H);
+
+            // Vẽ bụi vàng
+            for (const p of dust) {
+                if (mouse.active) {
+                    const dx = mouse.x - p.x;
+                    const dy = mouse.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 140) {
+                        p.x += dx * 0.008;
+                        p.y += dy * 0.008;
+                    }
+                }
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+                if (p.x < -10) p.x = W + 10;
+                if (p.x > W + 10) p.x = -10;
+
+                ctx.globalAlpha = p.a;
+                ctx.fillStyle = '#ffe699';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Vẽ pháo hoa
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.045;
+                s.alpha -= s.decay;
+                if (s.alpha <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = s.alpha;
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(renderBg);
+        }
+        renderBg();
+
+        /* ================= INTRO LANTERN LAUNCH ================= */
+        const introScreen = document.getElementById('intro-screen');
+        const lantern = document.getElementById('lantern-trigger');
+        const mainExp = document.getElementById('main-experience');
+
+        lantern.addEventListener('click', () => {
+            if (lantern.classList.contains('launching')) return;
+            lantern.classList.add('launching');
+            setTimeout(() => {
+                launchFirework(W / 2, H * 0.28, 90);
+                setTimeout(() => launchFirework(W * 0.3, H * 0.35, 60), 250);
+                setTimeout(() => launchFirework(W * 0.7, H * 0.32, 60), 450);
+                introScreen.classList.add('fade-out');
+                mainExp.classList.add('visible');
+                resizeConstellationCanvas();
+            }, 950);
+        });
+
+        /* ================= SCROLL TOGGLE ================= */
+        const scrollBody = document.getElementById('scroll-body');
+        function toggleScroll() {
+            scrollBody.classList.toggle('open');
+        }
+        document.getElementById('toggle-scroll-btn').addEventListener('click', toggleScroll);
+        document.getElementById('scroll-top-rod').addEventListener('click', toggleScroll);
+        document.getElementById('scroll-bottom-rod').addEventListener('click', toggleScroll);
+
+        /* ================= CONSTELLATION LOGIC ================= */
+        const cCanvas = document.getElementById('constellation-canvas');
+        const cCtx = cCanvas.getContext('2d');
+        const cBox = document.getElementById('constellation-box');
+        const nodes = Array.from(document.querySelectorAll('.star-node'));
+        const wishDisplay = document.getElementById('wish-display');
+        const ticketSection = document.getElementById('ticket-section');
+        const litSet = new Set();
+
+        function resizeConstellationCanvas() {
+            const rect = cBox.getBoundingClientRect();
+            cCanvas.width = rect.width || 800;
+            cCanvas.height = rect.height || 390;
+            drawConstellationLines();
+        }
+
+        function drawConstellationLines() {
+            cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            const litNodes = nodes.filter(n => litSet.has(n.dataset.index));
+            if (litNodes.length < 2) return;
+
+            cCtx.strokeStyle = 'rgba(255, 224, 130, 0.85)';
+            cCtx.lineWidth = 2;
+            cCtx.shadowColor = '#ffd700';
+            cCtx.shadowBlur = 12;
+            cCtx.beginPath();
+
+            const boxRect = cBox.getBoundingClientRect();
+            litNodes.forEach((node, idx) => {
+                const r = node.querySelector('.star-core').getBoundingClientRect();
+                const x = r.left - boxRect.left + r.width / 2;
+                const y = r.top - boxRect.top + r.height / 2;
+                if (idx === 0) cCtx.moveTo(x, y);
+                else cCtx.lineTo(x, y);
+            });
+            cCtx.stroke();
+            cCtx.shadowBlur = 0;
+        }
+
+        nodes.forEach(node => {
+            node.addEventListener('click', () => {
+                node.classList.add('lit');
+                litSet.add(node.dataset.index);
+                wishDisplay.textContent = node.dataset.wish;
+                drawConstellationLines();
+
+                const rect = node.getBoundingClientRect();
+                launchFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+
+                if (litSet.size === nodes.length && !ticketSection.classList.contains('unlocked')) {
+                    ticketSection.classList.add('unlocked');
+                    setTimeout(() => launchFirework(W * 0.25, H * 0.3, 75), 150);
+                    setTimeout(() => launchFirework(W * 0.5, H * 0.22, 90), 400);
+                    setTimeout(() => launchFirework(W * 0.75, H * 0.3, 75), 650);
+                }
+            });
+        });
+
+        document.getElementById('firework-btn').addEventListener('click', () => {
+            launchFirework(W * 0.25, H * 0.32, 70);
+            setTimeout(() => launchFirework(W * 0.5, H * 0.2, 90), 220);
+            setTimeout(() => launchFirework(W * 0.75, H * 0.34, 70), 440);
+        });
+
+        resizeConstellationCanvas();
+    </script>
+</body>
+</html>
+   
